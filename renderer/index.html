@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';">
+  <title>提醒事项</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⏰ 提醒事项</h1>
+      <div class="header-actions">
+        <button class="btn btn-primary" id="addBtn">+ 新建提醒</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="reminders">提醒</button>
+      <button class="tab" data-tab="history">历史</button>
+    </div>
+
+    <div class="reminder-list" id="reminderList">
+      <div class="empty-state">暂无提醒事项，点击上方按钮创建</div>
+    </div>
+
+    <div class="history-list" id="historyList" style="display:none">
+      <div class="empty-state">暂无历史记录</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">新建提醒</h2>
+        <button class="close-btn" id="closeBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-error" id="formError"></div>
+        <div class="form-group">
+          <label>提醒内容</label>
+          <textarea id="inputContent" rows="3" placeholder="输入提醒内容..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>提醒类型</label>
+          <select id="inputType">
+            <option value="once">一次性</option>
+            <option value="daily">每天</option>
+            <option value="weekly">每周</option>
+            <option value="monthly">每月</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>提醒时间</label>
+          <input type="time" id="inputTime" value="09:00">
+        </div>
+        <div class="form-group" id="dateGroup">
+          <label>提醒日期</label>
+          <input type="date" id="inputDate">
+        </div>
+        <div class="form-group" id="daysGroup" style="display:none">
+          <label>选择星期</label>
+          <div class="days-checkboxes">
+            <label class="day-check"><input type="checkbox" value="mon"> 周一</label>
+            <label class="day-check"><input type="checkbox" value="tue"> 周二</label>
+            <label class="day-check"><input type="checkbox" value="wed"> 周三</label>
+            <label class="day-check"><input type="checkbox" value="thu"> 周四</label>
+            <label class="day-check"><input type="checkbox" value="fri"> 周五</label>
+            <label class="day-check"><input type="checkbox" value="sat"> 周六</label>
+            <label class="day-check"><input type="checkbox" value="sun"> 周日</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelBtn">取消</button>
+        <button class="btn btn-primary" id="saveBtn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
